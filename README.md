@@ -27,6 +27,8 @@ Get the latest APK from [Releases](../../releases).
 
 Requires Android 10 or newer.
 
+The app checks this repository's latest release once a day and offers the new APK when one is out (or tap **?** → **Check for updates**). Updates install over the existing app because every release is signed with the same key.
+
 ## Permissions
 
 | Permission | Why |
@@ -34,6 +36,7 @@ Requires Android 10 or newer.
 | Screen capture | Recording the screen (asked every time by Android) |
 | Display over other apps | The floating tab and drawing layer |
 | Microphone | Mic audio, and Android also requires it to capture system sound |
+| Internet | Only to check GitHub for a newer release |
 | Notifications | Recording controls in the notification |
 | Do Not Disturb access | Only if “Silence notifications” is on |
 
@@ -63,8 +66,15 @@ src/com/screenrecsy/
   OverlayController.java  floating tab, tools panel, clear button
   DrawView.java           drawing layer (pen, arrow, shapes, pointer)
   ToolsService.java       “Markup only” mode
+  UpdateChecker.java      checks GitHub Releases for a newer version
   Prefs.java, App.java    settings and crash reporting
 ```
+
+## Releasing a new version
+
+1. Bump `VERSION_CODE` and `VERSION_NAME` in `build.sh`
+2. `./build.sh` with the release keystore in `keystore.properties`
+3. Create a GitHub release with tag `vX.Y.Z` (same as `VERSION_NAME`) and attach the APK
 
 ## License
 

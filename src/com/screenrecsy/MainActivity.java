@@ -71,6 +71,7 @@ public class MainActivity extends Activity implements RecorderService.StateListe
         RecorderService.listener = this;
         ToolsService.listener = new Runnable() { public void run() { refresh(); } };
         showLastCrash();
+        UpdateChecker.check(this, false);
     }
 
     @Override
@@ -380,7 +381,7 @@ public class MainActivity extends Activity implements RecorderService.StateListe
 
     private void showHelp() {
         new AlertDialog.Builder(this)
-                .setTitle("Quick guide")
+                .setTitle("Quick guide  ·  v" + UpdateChecker.currentVersion(this))
                 .setMessage("Side tab\n"
                         + "Tap to open tools · drag to move · swipe right to hide.\n\n"
                         + "Tools\n"
@@ -394,6 +395,9 @@ public class MainActivity extends Activity implements RecorderService.StateListe
                         + "Markup only\n"
                         + "Use the tools with your phone's own recorder — choose “Entire screen” there.")
                 .setPositiveButton("Got it", null)
+                .setNeutralButton("Check for updates", new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface dd, int w) { UpdateChecker.check(MainActivity.this, true); }
+                })
                 .show();
     }
 
