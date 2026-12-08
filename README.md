@@ -8,6 +8,12 @@ ScreenRecsy is a simple Android app for recording your screen with on-screen mar
 
 Android 10 or newer.
 
+<p align="center">
+  <img src="docs/screenshot-markup.jpg" alt="ScreenRecsy markup on screen: box, arrow, circle and pointer drawn in red over the phone screen" width="300">
+  <br>
+  <sub>Box, arrow, circle and pointer — drawn live on top of any app</sub>
+</p>
+
 ## What it does
 
 - **Mark up anything on screen** — pen, arrow, pointer, box and circle in clean red, from a small tab on the side of your screen
